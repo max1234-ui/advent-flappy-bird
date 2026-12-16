@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cr05c7ln5apok"]
+
+[ext_resource type="Script" uid="uid://qw7p7yuxom1j" path="res://icicles.gd" id="1_2retr"]
+[ext_resource type="Texture2D" uid="uid://cma0bo5rhg7u0" path="res://icicle.png" id="1_loc12"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sgb2t"]
+radius = 24.0
+height = 400.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sebrp"]
+size = Vector2(10, 220)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_2retr")
+
+[node name="top icicle" type="StaticBody2D" parent="."]
+position = Vector2(0, -310)
+
+[node name="Sprite2D" type="Sprite2D" parent="top icicle"]
+rotation = 3.1415927
+texture = ExtResource("1_loc12")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="top icicle"]
+shape = SubResource("CapsuleShape2D_sgb2t")
+
+[node name="bottom icicle" type="StaticBody2D" parent="."]
+position = Vector2(0, 310)
+
+[node name="Sprite2D" type="Sprite2D" parent="bottom icicle"]
+texture = ExtResource("1_loc12")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bottom icicle"]
+shape = SubResource("CapsuleShape2D_sgb2t")
+
+[node name="scorezone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="scorezone"]
+shape = SubResource("RectangleShape2D_sebrp")
+
+[connection signal="body_entered" from="scorezone" to="." method="_on_scorezone_body_entered"]
